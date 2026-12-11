@@ -440,10 +440,13 @@ document.addEventListener('change',e=>{const t=e.target;if(t.name==='doc'){bDoc=
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#pop').classList.contains('open'))closePop();else if(stack.length)hide(stack[stack.length-1])}if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tooth')){e.preventDefault();openPop(+e.target.dataset.t)}});
 
 function initTg(){const w=window.Telegram&&window.Telegram.WebApp;if(!w)return;try{w.ready();w.expand();document.documentElement.dataset.theme=w.colorScheme==='dark'?'dark':'light';const c=getComputedStyle(document.body).backgroundColor;w.setHeaderColor&&w.setHeaderColor(c);w.setBackgroundColor&&w.setBackgroundColor(c);w.BackButton.onClick(()=>{if($('#pop').classList.contains('open'))closePop();else if(stack.length)hide(stack[stack.length-1])})}catch(e){}}
-if(/tgWebApp/.test(location.hash+location.search)){const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=initTg;document.head.appendChild(s)}
+if(/tgWebApp/.test(location.hash+location.search)||(()=>{try{return !!sessionStorage.getItem('__telegram__initParams')||sessionStorage.getItem('tgHub')==='1'}catch(e){return false}})()){const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.onload=initTg;document.head.appendChild(s)}
 
 renderMouth();renderPrices();renderDocs();renderMy();renderOwn();
 }
+</script>
+<script>
+try{if(/[?&]from=hub/.test(location.search)||sessionStorage.getItem('fromHub')==='1'){sessionStorage.setItem('fromHub','1');const a=document.createElement('a');a.href='/demos/';a.textContent='← Все демо';a.style.cssText='display:block;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 0;font:700 14px Onest,system-ui,sans-serif;color:inherit;opacity:.7;text-decoration:none';document.body.prepend(a)}}catch(e){}
 </script>
 </body>
 </html>
